@@ -54,6 +54,8 @@ const s = (file: string, w: number, h: number, fit: Slot["fit"] = "contain", ani
 });
 const empty = (w: number, h: number): Slot => ({ src: null, w, h });
 const BANNER_EMPTY = empty(1292, 1615);
+// Keep every TGIF episode at the same large size, aspect ratio and image fit.
+const tgifEpisode = (file: string): Slot => s(file, 1292, 727, "cover");
 
 // Shared 12-image grid used on every case study in the Framer site.
 const sharedGrid = [
@@ -159,18 +161,17 @@ export const projects: Project[] = [
       "What made this project particularly special was how involved I was across the entire process, from defining the visual identity to designing and animating the final pieces. It was one of the most unique projects I’ve ever been a part of, and one that came from a genuine passion for Indian football.",
     ].join("\n\n"),
     gallery: [
-      s("tgif-animation.webp", 1080, 608, "contain", true),
-      s("FZMkThVsaHF8e64J0LKVx1vhs.png", 1080, 608, "cover"),
-      s("dyzUWhMNnxxly3lEn5pFRZ1jSN4.jpg", 1080, 622),
+      s("tgif-animation.webp", 1292, 727, "contain", true),
+      tgifEpisode("FZMkThVsaHF8e64J0LKVx1vhs.png"),
+      tgifEpisode("dyzUWhMNnxxly3lEn5pFRZ1jSN4.jpg"),
     ],
     banners: [
-      s("xvZ1dyqKiHPo8ec5YtE9k6CwFP4.jpg", 1292, 727),
-      s("lsAZmNnfG0nveW1lGwrVQXDdM.jpg", 1292, 727, "cover"),
+      tgifEpisode("xvZ1dyqKiHPo8ec5YtE9k6CwFP4.jpg"),
+      tgifEpisode("lsAZmNnfG0nveW1lGwrVQXDdM.jpg"),
       s("j9mlms1dxpFnITjGxAYP204Waw.jpg", 1292, 928, "cover"),
       s("UmCgoOg2O2YFxAGjBECEdsGinSc.jpg", 1292, 862, "cover"),
     ],
-    // Match the surrounding episode panels so this insert keeps the same side padding.
-    episode3: s("tgif-hyderabad-episode-3.jpg", 1080, 608, "cover"),
+    episode3: tgifEpisode("tgif-hyderabad-episode-3.jpg"),
     process: {
       heading: "The Creative Process",
       body: [
